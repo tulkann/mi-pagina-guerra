@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segunda Guerra Mundial - Historia Completa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Encabezado */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect width="1200" height="600" fill="%232c3e50"/><text x="50%" y="50%" font-family="Arial" font-size="24" fill="%23ffffff" text-anchor="middle">IMAGEN DE FONDO: SEGUNDA GUERRA MUNDIAL</text></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+        }
+        
+        /* Secciones */
+        section {
+            padding: 5rem 0;
+        }
+        
+        section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-color);
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background-color: var(--secondary-color);
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+        
+        .section-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .text-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .text-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .text-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        
+        .image-content {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .image-content img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            background-color: #eee;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .image-content img:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-caption {
+            margin-top: 10px;
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Timeline */
+        .timeline {
+            background-color: var(--light-color);
+            padding: 5rem 0;
+        }
+        
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--secondary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 5px;
+        }
+        
+        .timeline-item {
+            padding: 15px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--secondary-color);
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -12px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -12px;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Galería */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+            background-color: #eee;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* Estadísticas */
+        .stats {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+            padding: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+        }
+        
+        /* Líderes */
+        .leaders {
+            background-color: var(--light-color);
+        }
+        
+        .leaders-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        
+        .leader-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 280px;
+            transition: transform 0.3s;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .leader-image {
+            height: 250px;
+            overflow: hidden;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .leader-info {
+            padding: 1.5rem;
+        }
+        
+        .leader-name {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .leader-role {
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .timeline-container::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-content::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: 21px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-history"></i>
+                Segunda Guerra Mundial
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#causas">Causas</a></li>
+                    <li><a href="#desarrollo">Desarrollo</a></li>
+                    <li><a href="#timeline">Cronología</a></li>
+                    <li><a href="#consecuencias">Consecuencias</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>La Segunda Guerra Mundial</h1>
+            <p>El conflicto más devastador de la historia que cambió el mundo para siempre. Entre 1939 y 1945, las naciones se enfrentaron en una guerra que redefinió el orden global.</p>
+            <a href="#causas" class="btn">Explorar Historia</a>
+        </div>
+    </section>
+
+    <!-- Sección Causas -->
+    <section id="causas">
+        <div class="container">
+            <h2>Causas de la Guerra</h2>
+            <div class="section-content">
+                <div class="text-content">
+                    <h3>Orígenes del Conflicto</h3>
+                    <p>La Segunda Guerra Mundial no surgió de la nada, sino que fue el resultado de tensiones acumuladas durante años. El Tratado de Versalles de 1919, que puso fin a la Primera Guerra Mundial, impuso condiciones extremadamente duras a Alemania, generando resentimiento y deseo de revancha.</p>
+                    <p>La Gran Depresión de 1929 devastó economías en todo el mundo, creando condiciones propicias para el surgimiento de movimientos extremistas. En Alemania, el Partido Nazi de Adolf Hitler capitalizó el descontento popular, prometiendo restaurar la grandeza nacional.</p>
+                    <p>Mientras tanto, Japón e Italia también adoptaron políticas expansionistas. Japón invadió Manchuria en 1931 y luego China en 1937, mientras que Italia, bajo Benito Mussolini, conquistó Etiopía en 1936.</p>
+                    <p>La política de apaciguamiento de las potencias occidentales, que permitió a Alemania anexar Austria y los Sudetes, solo alentó más agresiones. El pacto de no agresión entre Alemania y la Unión Soviética en agosto de 1939 allanó el camino para la invasión de Polonia.</p>
+                </div>
+                <div class="image-content">
+                    <div style="width:100%;height:400px;background:#eee;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#666;font-style:italic;">
+                        <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\Concentración nazi en Núremberg.jpg" alt="">
+                    <p class="image-caption">Concentración del partido nazi en Núremberg, mostrando el poder militar alemán</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Desarrollo -->
+    <section id="desarrollo" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2>Desarrollo del Conflicto</h2>
+            <div class="section-content">
+                <div class="image-content">
+                    <div style="width:100%;height:400px;background:#eee;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#666;font-style:italic;">
+                        <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\desembarco de normandia.jpg" alt="">
+                    </div>
+                    <p class="image-caption">Desembarco de Normandía, 6 de junio de 1944 - el comienzo de la liberación de Europa Occidental</p>
+                </div>
+                <div class="text-content">
+                    <h3>Fases de la Guerra</h3>
+                    <p>La guerra en Europa comenzó con la invasión alemana de Polonia el 1 de septiembre de 1939. Utilizando la táctica de "guerra relámpago" (Blitzkrieg), Alemania rápidamente derrotó a Polonia, y luego a Dinamarca, Noruega, Países Bajos, Bélgica y Francia en 1940.</p>
+                    <p>La Batalla de Inglaterra, librada en los cielos británicos, fue el primer revés importante para Alemania. En 1941, Hitler rompió el pacto con Stalin e invadió la Unión Soviética, abriendo el mortífero frente oriental.</p>
+                    <p>El 7 de diciembre de 1941, Japón atacó Pearl Harbor, llevando a Estados Unidos a la guerra. Esto globalizó el conflicto, con combates en el Pacífico, Asia, África y Europa.</p>
+                    <p>El punto de inflexión llegó en 1942-1943 con las victorias aliadas en Stalingrado, El Alamein y Midway. El desembarco de Normandía en 1944 abrió el segundo frente en Europa Occidental. Para mayo de 1945, Alemania se rindió, pero la guerra continuó en el Pacífico hasta agosto, cuando Estados Unidos lanzó bombas atómicas sobre Hiroshima y Nagasaki.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline" id="timeline">
+        <div class="container">
+            <h2>Cronología de la Guerra</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1939</div>
+                        <p><strong>1 de septiembre:</strong> Alemania invade Polonia, iniciando la Segunda Guerra Mundial.</p>
+                        <p><strong>3 de septiembre:</strong> Reino Unido y Francia declaran la guerra a Alemania.</p>
+                        <p><strong>17 de septiembre:</strong> La Unión Soviética invade Polonia por el este.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1940</div>
+                        <p><strong>Abril-junio:</strong> Alemania invade Dinamarca, Noruega, Países Bajos, Bélgica y Francia.</p>
+                        <p><strong>Junio:</strong> Francia se rinde; comienza la Batalla de Inglaterra.</p>
+                        <p><strong>Septiembre:</strong> Italia invade Egipto desde Libia.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1941</div>
+                        <p><strong>Junio:</strong> Alemania invade la Unión Soviética (Operación Barbarroja).</p>
+                        <p><strong>Diciembre:</strong> Japón ataca Pearl Harbor; Estados Unidos entra en la guerra.</p>
+                        <p><strong>Diciembre:</strong> Alemania e Italia declaran la guerra a Estados Unidos.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1942-1943</div>
+                        <p><strong>1942:</strong> Batallas de Stalingrado, Midway y El Alamein marcan el punto de inflexión.</p>
+                        <p><strong>1943:</strong> Los aliados desembarcan en Italia; Mussolini es depuesto.</p>
+                        <p><strong>1943:</strong> Conferencias de Teherán y Casablanca definen la estrategia aliada.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1944</div>
+                        <p><strong>Junio:</strong> Desembarco de Normandía (Día D).</p>
+                        <p><strong>Agosto:</strong> Liberación de París.</p>
+                        <p><strong>Diciembre:</strong> Ofensiva alemana en las Ardenas.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1945</div>
+                        <p><strong>Mayo:</strong> Rendición de Alemania (Día V-E).</p>
+                        <p><strong>Agosto:</strong> Bombardeos atómicos de Hiroshima y Nagasaki.</p>
+                        <p><strong>Septiembre:</strong> Japón se rinde formalmente, finalizando la guerra.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="stats">
+        <div class="container">
+            <h2>El Costo de la Guerra en Cifras</h2>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">70-85M</div>
+                    <div class="stat-label">Muertos en total</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50-55M</div>
+                    <div class="stat-label">Civiles fallecidos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6M</div>
+                    <div class="stat-label">Judíos en el Holocausto</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">60+</div>
+                    <div class="stat-label">Países involucrados</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Consecuencias -->
+    <section id="consecuencias">
+        <div class="container">
+            <h2>Consecuencias y Legado</h2>
+            <div class="section-content">
+                <div class="text-content">
+                    <h3>Un Mundo Transformado</h3>
+                    <p>La Segunda Guerra Mundial transformó radicalmente el panorama global. Con entre 70 y 85 millones de muertos, fue el conflicto más mortífero de la historia humana. Europa, que había dominado el mundo durante siglos, quedó devastada y dividida.</p>
+                    <p>El conflicto aceleró el declive de las potencias coloniales europeas y estimuló movimientos de independencia en Asia y África. Surgieron dos superpotencias: Estados Unidos y la Unión Soviética, iniciando la Guerra Fría que dominaría las relaciones internacionales durante décadas.</p>
+                    <p>Las Naciones Unidas se establecieron en 1945 para promover la paz y la cooperación internacional. Los Juicios de Núremberg y Tokio sentaron precedentes importantes para el derecho internacional y los crímenes de guerra.</p>
+                    <p>Tecnológicamente, la guerra impulsó avances significativos en aviación, medicina, computación y, más sombríamente, en armamento nuclear, inaugurando la era atómica con todo su potencial destructivo.</p>
+                </div>
+                <div class="image-content">
+                    <div style="width:100%;height:400px;background:#eee;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#666;font-style:italic;">
+                        <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\Berlín en ruinas después de la guerra.jpg" alt="">
+                    </div>
+                    <p class="image-caption">Berlín en ruinas tras la guerra, 1945 - símbolo de la devastación en Europa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Líderes -->
+    <section class="leaders" style="background-color: #f0f0f0;">
+        <div class="container">
+            <h2>Líderes Principales</h2>
+            <div class="leaders-container">
+                <div class="leader-card">
+                    <div class="leader-image">
+                        <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\Adolf Hitle.jpg" alt="">
+                    </div>
+                    <div class="leader-info">
+                        <div class="leader-name">Adolf Hitler</div>
+                        <div class="leader-role">Führer de Alemania</div>
+                        <p>Líder del Partido Nazi, canciller de Alemania desde 1933 y comandante supremo de las fuerzas alemanas durante la guerra.</p>
+                    </div>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-image">
+                        <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\Winston Churchill.jpg" alt="">
+                    </div>
+                    <div class="leader-info">
+                        <div class="leader-name">Winston Churchill</div>
+                        <div class="leader-role">Primer Ministro del Reino Unido</div>
+                        <p>Líder británico durante la mayor parte de la guerra, conocido por su firmeza frente a la amenaza nazi.</p>
+                    </div>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-image">
+                        <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\Franklin D. Roosevelt.jpg" alt="">lt
+                    </div>
+                    <div class="leader-info">
+                        <div class="leader-name">Franklin D. Roosevelt</div>
+                        <div class="leader-role">Presidente de Estados Unidos</div>
+                        <p>Líder estadounidense durante la mayor parte de la guerra, implementó el programa de ayuda Lend-Lease antes de que EE.UU. entrara oficialmente en el conflicto.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria">
+        <div class="container">
+            <h2>Galería de Imágenes</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\inston Churchill" alt="">
+                    <div class="gallery-caption">Winston Churchill, Primer Ministro británico</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\Desfile alemán en Varsovia" alt="">
+                    <div class="gallery-caption">Desfile de la Wehrmacht en Varsovia ocupada, 1939</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\Bandera en Iwo Jima.jpg" alt="">
+                    <div class="gallery-caption">Marines estadounidenses izan la bandera en Iwo Jima, 1945</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\Bomba atómica sobre Hiroshima" alt="">
+                    <div class="gallery-caption">Nube atómica sobre Hiroshima, 6 de agosto de 1945</div>
+                </div>
+                <div class="gallery-item">
+                            <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\Conferencia de Yalta" alt="">
+                    <div class="gallery-caption">Conferencia de Yalta: Churchill, Roosevelt y Stalin, 1945</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\crist\OneDrive\Documentos\Cristian\pagina manuel\Celebración del Día de la Victoria" alt="">
+                    <div class="gallery-caption">Celebración del Día de la Victoria en Europa, Londres 1945</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Segunda Guerra Mundial</h3>
+                    <p>Un sitio educativo dedicado a preservar la memoria histórica del conflicto más devastador de la historia humana y honrar a quienes vivieron sus consecuencias.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces de Interés</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Museos y Memoriales</a></li>
+                        <li><a href="#">Documentales y Películas</a></li>
+                        <li><a href="#">Libros Recomendados</a></li>
+                        <li><a href="#">Archivos Históricos</a></li>
+                        <li><a href="#">Testimonios de Veteranos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>Para sugerencias, correcciones o colaboraciones:</p>
+                    <p>info@segundaguerramundial.com</p>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Segunda Guerra Mundial - Sitio Educativo. Todos los derechos reservados. | Diseñado para fines educativos</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
